@@ -61,10 +61,28 @@ class GtagCoverage(unittest.TestCase):
         skip = html.index("window.IpeLang")
         self.assertLess(lang, skip)
         self.assertLess(skip, loader)
-        snippet = html[html.rindex("<script defer>(function(){if(location.hostname", 0, loader):loader]
+        snippet = html[html.rindex("<script>(function(){if(location.hostname", 0, loader):loader]
         for needle in ("script[data-redirect]", "L.stored()", "L.pick(", "cur.lang===want",
                        "sel.options[i].value)return;", "navigator.userAgent"):
             self.assertIn(needle, snippet, f"redirect skip condition missing: {needle}")
+
+    def test_root_redirect_check_runs_on_domcontentloaded_not_at_parse_time(self):
+        # 인라인 스크립트는 defer 가 듣지 않는다 — 판단은 DOMContentLoaded 리스너 안에서만 돈다(defer 스크립트 실행 뒤).
+        html = (REPO / "index.html").read_text(encoding="utf-8")
+        loader = html.index("googletagmanager.com/gtag/js")
+        snippet = html[html.rindex("<script>(function(){if(location.hostname", 0, loader):loader]
+        listener = snippet.index("addEventListener('DOMContentLoaded'")
+        self.assertLess(listener, snippet.index("window.IpeLang"), "redirect check must be inside the DOMContentLoaded listener")
+        self.assertLess(listener, snippet.index("script[data-redirect]"))
+        self.assertLess(listener, loader)
+
+    def test_no_inline_defer_script_anywhere(self):
+        # defer 는 src 있는 외부 스크립트에만 효과가 있다. src 없는 <script defer> 는 생성 HTML 어디에도 없어야 한다.
+        pat = re.compile(r"<script\b(?![^>]*\bsrc=)[^>]*\bdefer\b[^>]*>", re.I)
+        for p in public_pages():
+            html = p.read_text(encoding="utf-8")
+            with self.subTest(page=p.relative_to(REPO).as_posix()):
+                self.assertIsNone(pat.search(html), "inline <script defer> has no effect; wrap in DOMContentLoaded instead")
 
     def test_bot_pattern_matches_ipe_lang_js(self):
         build = (REPO / "scripts" / "build.py").read_text(encoding="utf-8")

@@ -103,16 +103,19 @@ GA_LOAD = ("var id='" + GA_ID + "';window.dataLayer=window.dataLayer||[];"
            "var s=document.createElement('script');s.async=true;"
            "s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);")
 GA_SNIPPET = "<script>(function(){if(location.hostname!=='" + GA_HOST + "')return;" + GA_LOAD + "})();</script>"
-# 루트(언어 리다이렉트 페이지): ipe-lang.js(defer) 뒤에 같은 defer 로 둔다. ipe-lang.js 의 run() 이 location.replace 로
-# 보낼 페이지면 GA 를 보내지 않는다 — run() 과 같은 조건(data-redirect·봇 UA·선택 목록·저장값/브라우저 언어 → 현재 언어와 다르고 대상 옵션이 있음).
+# 루트(언어 리다이렉트 페이지): ipe-lang.js(src·defer) 뒤에 둔다. 이 스니펫은 인라인이라 defer 가 듣지 않으므로
+# 본문을 DOMContentLoaded 리스너 안에 넣는다 — defer 스크립트가 모두 끝난 뒤에 실행되어 IpeLang·#ipe-lang-select 가 있다.
+# ipe-lang.js 의 run() 이 location.replace 로 보낼 페이지면 GA 를 보내지 않는다 — run() 과 같은 조건(data-redirect·봇 UA·선택 목록·저장값/브라우저 언어 → 현재 언어와 다르고 대상 옵션이 있음).
+# IpeLang 이 없으면(ipe-lang.js 로드 실패) 리다이렉트 판단을 건너뛰고 GA 를 1회 보낸다(fail-open).
 GA_REDIRECT_SKIP = ("var L=window.IpeLang,sel=document.getElementById('ipe-lang-select');"
                     "if(L&&document.querySelector('script[data-redirect]')&&sel&&!/" + GA_BOT + "/i.test(navigator.userAgent||'')){"
                     "var nav=navigator,want=L.stored()||L.pick(nav.languages&&nav.languages.length?nav.languages:[nav.language]),"
                     "cur=sel.options[sel.selectedIndex],i;"
                     "if(!(cur&&cur.lang===want))for(i=0;i<sel.options.length;i++)"
                     "if(sel.options[i].lang===want&&sel.options[i].value)return;}")
-GA_SNIPPET_ROOT = ("<script defer>(function(){if(location.hostname!=='" + GA_HOST + "')return;" + GA_REDIRECT_SKIP
-                   + GA_LOAD + "})();</script>")
+GA_SNIPPET_ROOT = ("<script>(function(){if(location.hostname!=='" + GA_HOST + "')return;"
+                   "document.addEventListener('DOMContentLoaded',function(){" + GA_REDIRECT_SKIP
+                   + GA_LOAD + "});})();</script>")
 
 
 def head_common(c, title, desc, canon, alts=None, og_type="website", root_script=False, noindex=False):

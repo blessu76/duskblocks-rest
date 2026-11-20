@@ -14,10 +14,11 @@ FORBIDDEN = re.compile(r"apps\.apple\.com|itunes\.apple|aggregateRating|\"offers
 # app store·apps.apple.com·play.google.com·testflight.apple.com · rating·평점·★
 LLMS_FORBIDDEN = re.compile(
     r"(?:[$₩€£¥]|USD|KRW|EUR)\s?\d"
-    r"|price|가격"
+    r"|\d[\d,.]*\s?(?:usd|krw|eur|dollars?|euros?|달러|원)"
+    r"|\bprices?\b|\bpricing\b|가격"
     r"|release\s*date|releasedate|출시일"
-    r"|app\s*store|apps\.apple\.com|play\.google\.com|testflight\.apple\.com|itunes\.apple"
-    r"|rating|평점|★",
+    r"|app\s*store|apps\.apple\.com|play\.google\.com|google\s*play|testflight\.apple\.com|itunes\.apple"
+    r"|\bratings?\b|평점|★",
     re.I,
 )
 
@@ -41,6 +42,14 @@ class Geo(unittest.TestCase):
         hit = LLMS_FORBIDDEN.search(text)
         self.assertIsNone(hit, f"forbidden claim in llms.txt: {hit and hit.group(0)}")
         self.assertNotIn("App Store", text)
+
+    def test_llms_forbidden_word_boundaries_and_currency_forms(self):
+        for ok in ("operating system", "generating", "priceless", "decorating"):
+            with self.subTest(text=ok):
+                self.assertIsNone(LLMS_FORBIDDEN.search(ok))
+        for bad in ("4.99 USD", "1,200원", "9달러", "Google Play", "price", "rating", "가격", "$4"):
+            with self.subTest(text=bad):
+                self.assertIsNotNone(LLMS_FORBIDDEN.search(bad))
 
     def test_llms_forbidden_pattern_catches_each_claim_kind(self):
         for bad in ["$4.99", "₩1,200", "€3", "USD 9", "price: free", "Price", "가격 정보", "Release Date: soon",

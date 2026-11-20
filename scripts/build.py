@@ -91,6 +91,16 @@ def footer(c):
             f'</div></footer>')
 
 
+# GA4 — 측정 ID 는 이 한 곳에만 쓴다(시험 tests/test_gtag_coverage.py 가 빌드 HTML 전부에서 1회 확인).
+# localhost·127.0.0.1 에서는 로더를 붙이지도 전송하지도 않는다. 로더는 동적 삽입 + dataLayer 큐(gtag 호출은 로드 전에도 안전).
+GA_ID = "G-XG4BH800J0"
+GA_SNIPPET = ("<script>(function(){if(/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname))return;"
+              "var id='" + GA_ID + "';window.dataLayer=window.dataLayer||[];"
+              "window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id);"
+              "var s=document.createElement('script');s.async=true;"
+              "s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);})();</script>")
+
+
 def head_common(c, title, desc, canon, alts=None, og_type="website", root_script=False, noindex=False):
     k = c["lang"]
     if alts is None:
@@ -122,6 +132,7 @@ def head_common(c, title, desc, canon, alts=None, og_type="website", root_script
 <link rel="icon" type="image/png" href="/assets/icon-180.png?v={V}">
 <link rel="apple-touch-icon" href="/assets/icon-180.png?v={V}">
 <link rel="stylesheet" href="/style.css?v={V}">
+{GA_SNIPPET}
 {langswitch.script(LS, redirect=True) if root_script else ""}'''
 
 
@@ -332,4 +343,28 @@ open(os.path.join(ROOT, "sitemap.xml"), "w").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{SITE}{url(l)}</loc></url>\n" for l in languages.SUPPORTED)
     + "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in JOURNAL_URLS + LEGAL_URLS) + "</urlset>\n")
+
+
+# ---- GEO: llms.txt — 사이트 요약 · 언어판 홈 · 저널 글 · 약관·개인정보. 스토어 출시 전이라 출시일·가격·스토어 링크·평점은 넣지 않는다.
+def write_llms():
+    lines = [
+        "# Dusk Blocks (블록핏)", "",
+        "> Dusk Blocks (블록핏) is a calm block puzzle game for iPhone, made by ipe(). "
+        "It is not released yet; the site describes the game and the journal of making it.", "",
+        f"Official site: {SITE}/ · Available in 12 languages; every page links its translations with hreflang.", "",
+        "## Home pages", "",
+    ]
+    for k in languages.SUPPORTED:
+        lines.append(f"- [{L[k]['title']}]({SITE}{url(k)}): {L[k]['desc']}")
+    lines += ["", "## Journal", "", f"- [Journal index (English)]({SITE}/journal/): design decisions, problems and playtests."]
+    for lang in languages.SUPPORTED:
+        for s_, m, _ in journal_list(lang):
+            lines.append(f"- [{m['title']}]({SITE}{post_url(lang, s_)}) ({lang}, {m['date']}): {m['description']}")
+    lines += ["", "## Policies", ""]
+    for kind in LEGAL:
+        lines.append(f"- [{kind.capitalize()} (English)]({SITE}{lurl(languages.DEFAULT, kind)})")
+    open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+
+
+write_llms()
 print("ok")

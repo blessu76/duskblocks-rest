@@ -1,0 +1,41 @@
+# Dusk Blocks (블록핏)
+
+> Dusk Blocks (블록핏) is a calm block puzzle game for iPhone, made by ipe(). It is not released yet; the site describes the game and the journal of making it.
+
+Official site: https://duskblocks.ipe.rest/ · Available in 12 languages; every page links its translations with hreflang.
+
+## Home pages
+
+- [Dusk Blocks — A Calm Block Puzzle for iPhone](https://duskblocks.ipe.rest/): Dusk Blocks is a calm 8×8 block puzzle for iPhone. Place three pieces, clear lines, and enjoy daily puzzles, soft line clears, and one-handed play.
+- [Dusk Blocks — iPhone용 차분한 블록 퍼즐](https://duskblocks.ipe.rest/ko/): Dusk Blocks는 iPhone용 차분한 8×8 블록 퍼즐로, 3개 조각을 놓아 줄을 지우며 매일 가볍게 즐길 수 있습니다.
+- [Dusk Blocks — iPhone向け、静かに遊ぶブロックパズル](https://duskblocks.ipe.rest/ja/): Dusk BlocksはiPhone向けの落ち着いた8×8ブロックパズル。3つのピースを置いてラインを消し、毎日の盤面を片手で気軽に楽しめます。
+- [Dusk Blocks — 適合 iPhone 的寧靜方塊益智遊戲](https://duskblocks.ipe.rest/zh-Hant/): Dusk Blocks 是專為 iPhone 打造的寧靜 8×8 方塊益智遊戲，擺放三個方塊、消除整行，單手就能享受每日挑戰。
+- [Dusk Blocks — Puzzle de bloques tranquilo para iPhone](https://duskblocks.ipe.rest/es/): Dusk Blocks es un puzzle de bloques tranquilo de 8×8 para iPhone: coloca tres piezas, borra líneas y disfruta del reto diario con una sola mano.
+- [Dusk Blocks — Quebra-cabeça de blocos relaxante no iPhone](https://duskblocks.ipe.rest/pt-BR/): Dusk Blocks é um quebra-cabeça de blocos relaxante em 8×8 para iPhone: encaixe três peças, limpe linhas e jogue o desafio diário com uma só mão.
+- [Dusk Blocks — Puzzle de blocs apaisant pour iPhone](https://duskblocks.ipe.rest/fr/): Dusk Blocks est un puzzle de blocs apaisant en 8×8 pour iPhone : placez trois pièces, effacez des lignes et profitez du défi du jour, à une main.
+- [Dusk Blocks – Entspanntes Blockpuzzle für iPhone](https://duskblocks.ipe.rest/de/): Dusk Blocks ist ein entspanntes 8×8-Blockpuzzle für iPhone. Setze drei Steine, räume Reihen ab und genieße tägliche Rätsel und Spielen mit einer Hand.
+- [Dusk Blocks – Puzzle Blok yang Tenang untuk iPhone](https://duskblocks.ipe.rest/id/): Dusk Blocks adalah puzzle blok 8×8 yang tenang untuk iPhone. Letakkan tiga keping, hapus baris, dan nikmati puzzle harian serta permainan satu tangan.
+- [Dusk Blocks — เกมบล็อกพัซเซิลสบายๆ บน iPhone](https://duskblocks.ipe.rest/th/): Dusk Blocks เกมบล็อกพัซเซิล 8×8 สบายๆ บน iPhone วางบล็อก 3 ชิ้น เคลียร์แถว เล่นด่านรายวันได้ด้วยมือเดียว
+- [Dusk Blocks – Trò xếp khối thư giãn cho iPhone](https://duskblocks.ipe.rest/vi/): Dusk Blocks là trò xếp khối 8×8 thư giãn cho iPhone. Đặt ba khối, xóa hàng và tận hưởng câu đố mỗi ngày, chơi gọn trong một tay.
+- [Dusk Blocks – iPhone için Sakin Blok Bulmaca](https://duskblocks.ipe.rest/tr/): Dusk Blocks, iPhone için sakin bir 8×8 blok bulmacası. Üç parçayı yerleştir, satırları temizle; günlük bulmacaların ve tek elle oynamanın keyfini çıkar.
+
+## Journal
+
+- [Journal index (English)](https://duskblocks.ipe.rest/journal/): design decisions, problems and playtests.
+- [Why a Combo in Dusk Blocks Lasts Three Moves](https://duskblocks.ipe.rest/journal/combo-lasts-three-moves/) (en, 2026-11-19): A combo in Dusk Blocks survives three placements without a clear. Here is the score formula and why we added a simple sum instead of a multiplier.
+- [From an Empty Board to TestFlight in One Day](https://duskblocks.ipe.rest/journal/blank-board-to-testflight-in-a-day/) (en, 2026-11-18): On 2026-11-11 Dusk Blocks went from an empty scaffold to a TestFlight build. The order we built things in, and what we left for later.
+- [Twenty Pieces, Not Eighteen](https://duskblocks.ipe.rest/journal/twenty-pieces-not-eighteen/) (en, 2026-11-17): The brief said 18 pieces, its own list had 20, and the prototype had 19. How we settled the piece set of Dusk Blocks.
+- [Why the Daily Puzzle Changes at 9 a.m. in Korea](https://duskblocks.ipe.rest/journal/daily-puzzle-changes-at-nine/) (en, 2026-11-16): Dusk Blocks' daily puzzle follows the UTC date, so in Korea a new puzzle starts at 9 a.m. instead of midnight. Why we chose that, and the one thing that is the same for everyone.
+- [Two Bots, One Thousand Games](https://duskblocks.ipe.rest/journal/two-bots-one-thousand-games/) (en, 2026-11-15): Before any human played Dusk Blocks, two bots played 1,000 games each to test whether the piece generator is fair. What we measured, and what the numbers can't tell us.
+- [Why Dusk Blocks Never Deals a Tray You Can't Place](https://duskblocks.ipe.rest/journal/never-deal-an-unplaceable-tray/) (en, 2026-11-13): A block puzzle can end with no mistake from the player if the three pieces simply don't fit. Here is how Dusk Blocks checks every tray before you see it.
+- [블록핏의 콤보는 세 번 놓는 동안 이어집니다](https://duskblocks.ipe.rest/ko/journal/combo-lasts-three-moves/) (ko, 2026-11-19): 블록핏의 콤보는 지우지 못하고 세 번 놓을 때까지 이어집니다. 점수 식과, 배수 대신 단순한 합을 고른 이유를 적었습니다.
+- [빈 판에서 TestFlight 까지, 하루](https://duskblocks.ipe.rest/ko/journal/blank-board-to-testflight-in-a-day/) (ko, 2026-11-18): 2026-11-11 하루 동안 블록핏은 빈 스캐폴드에서 TestFlight 빌드까지 갔습니다. 무엇을 어떤 순서로 만들었고, 무엇을 나중으로 미뤘는지 적었습니다.
+- [조각은 18종이 아니라 20종입니다](https://duskblocks.ipe.rest/ko/journal/twenty-pieces-not-eighteen/) (ko, 2026-11-17): 기획서는 18종이라 했고, 기획서의 목록은 20종이었고, 프로토타입은 19종이었습니다. 블록핏의 조각 구성을 어떻게 정했는지 적었습니다.
+- [오늘의 판은 왜 한국에서 오전 9시에 바뀔까요](https://duskblocks.ipe.rest/ko/journal/daily-puzzle-changes-at-nine/) (ko, 2026-11-16): 블록핏의 오늘의 판은 UTC 날짜를 따라서, 한국에서는 자정이 아니라 오전 9시에 새 판이 시작됩니다. 왜 그렇게 정했는지, 그래도 모두에게 같은 한 가지가 무엇인지 적었습니다.
+- [봇 둘이 1,000판씩 해 봤습니다](https://duskblocks.ipe.rest/ko/journal/two-bots-one-thousand-games/) (ko, 2026-11-15): 사람이 블록핏을 하기 전에, 조각 생성기가 공정한지 보려고 봇 둘이 1,000판씩 돌려 봤습니다. 잰 숫자와, 숫자로는 알 수 없는 것을 적었습니다.
+- [블록핏은 놓을 곳 없는 조각을 주지 않습니다](https://duskblocks.ipe.rest/ko/journal/never-deal-an-unplaceable-tray/) (ko, 2026-11-13): 블록 퍼즐은 세 조각이 모두 안 들어가면 플레이어 잘못 없이 끝날 수 있습니다. 블록핏이 조각을 보여 주기 전에 어떻게 검사하는지 적었습니다.
+
+## Policies
+
+- [Privacy (English)](https://duskblocks.ipe.rest/privacy/)
+- [Terms (English)](https://duskblocks.ipe.rest/terms/)

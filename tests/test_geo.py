@@ -10,6 +10,16 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SITE = "https://duskblocks.ipe.rest"
 FORBIDDEN = re.compile(r"apps\.apple\.com|itunes\.apple|aggregateRating|\"offers\"|\"price\"|releaseDate", re.I)
+# llms.txt 금지어(대소문자 무시): 가격 숫자($·₩·€·£·¥·USD·KRW·EUR 뒤 숫자) · price·가격 · release date·releaseDate·출시일 ·
+# app store·apps.apple.com·play.google.com·testflight.apple.com · rating·평점·★
+LLMS_FORBIDDEN = re.compile(
+    r"(?:[$₩€£¥]|USD|KRW|EUR)\s?\d"
+    r"|price|가격"
+    r"|release\s*date|releasedate|출시일"
+    r"|app\s*store|apps\.apple\.com|play\.google\.com|testflight\.apple\.com|itunes\.apple"
+    r"|rating|평점|★",
+    re.I,
+)
 
 
 def jsonld_blocks(html):
@@ -28,7 +38,17 @@ class Geo(unittest.TestCase):
     def test_llms_txt_has_no_store_or_price_or_release_claims(self):
         text = (REPO / "llms.txt").read_text(encoding="utf-8")
         self.assertIsNone(FORBIDDEN.search(text))
+        hit = LLMS_FORBIDDEN.search(text)
+        self.assertIsNone(hit, f"forbidden claim in llms.txt: {hit and hit.group(0)}")
         self.assertNotIn("App Store", text)
+
+    def test_llms_forbidden_pattern_catches_each_claim_kind(self):
+        for bad in ["$4.99", "₩1,200", "€3", "USD 9", "price: free", "Price", "가격 정보", "Release Date: soon",
+                    "releaseDate", "출시일 미정", "App Store", "apps.apple.com/app/x", "play.google.com/store",
+                    "testflight.apple.com/join/x", "Rating 5", "평점 4.8", "★★★★★"]:
+            with self.subTest(text=bad):
+                self.assertIsNotNone(LLMS_FORBIDDEN.search(bad))
+        self.assertIsNone(LLMS_FORBIDDEN.search("It is not released yet; made by ipe()."))
 
     def test_home_pages_have_videogame_jsonld_without_offers(self):
         for home in [REPO / "index.html"] + [REPO / l / "index.html" for l in ("ko", "ja", "de", "tr")]:

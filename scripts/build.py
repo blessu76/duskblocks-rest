@@ -92,13 +92,27 @@ def footer(c):
 
 
 # GA4 — 측정 ID 는 이 한 곳에만 쓴다(시험 tests/test_gtag_coverage.py 가 빌드 HTML 전부에서 1회 확인).
-# localhost·127.0.0.1 에서는 로더를 붙이지도 전송하지도 않는다. 로더는 동적 삽입 + dataLayer 큐(gtag 호출은 로드 전에도 안전).
+# 로더는 운영 호스트(GA_HOST)에서만 붙인다 — 허용 목록. file://·LAN IP·0.0.0.0·localhost 는 모두 제외.
+# GA_HOST 는 CNAME 과 같아야 한다(시험이 확인). 로더는 동적 삽입 + dataLayer 큐(gtag 호출은 로드 전에도 안전).
 GA_ID = "G-XG4BH800J0"
-GA_SNIPPET = ("<script>(function(){if(/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname))return;"
-              "var id='" + GA_ID + "';window.dataLayer=window.dataLayer||[];"
-              "window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id);"
-              "var s=document.createElement('script');s.async=true;"
-              "s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);})();</script>")
+GA_HOST = "duskblocks.ipe.rest"
+# 봇 UA 패턴 — assets/ipe-lang.js 의 BOT 과 글자 그대로 같아야 한다(시험 tests/test_gtag_coverage.py 가 확인).
+GA_BOT = "bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse|pagespeed|preview"
+GA_LOAD = ("var id='" + GA_ID + "';window.dataLayer=window.dataLayer||[];"
+           "window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id);"
+           "var s=document.createElement('script');s.async=true;"
+           "s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);")
+GA_SNIPPET = "<script>(function(){if(location.hostname!=='" + GA_HOST + "')return;" + GA_LOAD + "})();</script>"
+# 루트(언어 리다이렉트 페이지): ipe-lang.js(defer) 뒤에 같은 defer 로 둔다. ipe-lang.js 의 run() 이 location.replace 로
+# 보낼 페이지면 GA 를 보내지 않는다 — run() 과 같은 조건(data-redirect·봇 UA·선택 목록·저장값/브라우저 언어 → 현재 언어와 다르고 대상 옵션이 있음).
+GA_REDIRECT_SKIP = ("var L=window.IpeLang,sel=document.getElementById('ipe-lang-select');"
+                    "if(L&&document.querySelector('script[data-redirect]')&&sel&&!/" + GA_BOT + "/i.test(navigator.userAgent||'')){"
+                    "var nav=navigator,want=L.stored()||L.pick(nav.languages&&nav.languages.length?nav.languages:[nav.language]),"
+                    "cur=sel.options[sel.selectedIndex],i;"
+                    "if(!(cur&&cur.lang===want))for(i=0;i<sel.options.length;i++)"
+                    "if(sel.options[i].lang===want&&sel.options[i].value)return;}")
+GA_SNIPPET_ROOT = ("<script defer>(function(){if(location.hostname!=='" + GA_HOST + "')return;" + GA_REDIRECT_SKIP
+                   + GA_LOAD + "})();</script>")
 
 
 def head_common(c, title, desc, canon, alts=None, og_type="website", root_script=False, noindex=False):
@@ -132,8 +146,7 @@ def head_common(c, title, desc, canon, alts=None, og_type="website", root_script
 <link rel="icon" type="image/png" href="/assets/icon-180.png?v={V}">
 <link rel="apple-touch-icon" href="/assets/icon-180.png?v={V}">
 <link rel="stylesheet" href="/style.css?v={V}">
-{GA_SNIPPET}
-{langswitch.script(LS, redirect=True) if root_script else ""}'''
+{(langswitch.script(LS, redirect=True) + chr(10) + GA_SNIPPET_ROOT) if root_script else GA_SNIPPET}'''
 
 
 def img(folder, name, w, h, alt, loading, cls=""):

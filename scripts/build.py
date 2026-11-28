@@ -13,7 +13,7 @@ import journal_md  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = ["ios_01_start", "ios_02_play_start", "ios_03_dragging", "ios_04_line_clear", "ios_05_midgame", "ios_06_gameover", "ios_07_revived"]
-V = "20261114a"
+V = "20261128a"
 
 L = {}
 for _k in languages.SUPPORTED:

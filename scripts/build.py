@@ -254,7 +254,8 @@ def journal_list(lang):
 def journal_alts(slug):
     """slug=None: 12개 목록 페이지끼리. 글: 그 글의 언어판끼리(번역이 없는 언어는 잇지 않는다)."""
     if slug is None:
-        pairs = [(languages.hreflang(l), SITE + jurl(l)) for l in languages.SUPPORTED]
+        # 자기 언어 글이 0개인 목록은 noindex·사이트맵 제외이므로 hreflang 에도 넣지 않는다(서로 어긋나지 않게)
+        pairs = [(languages.hreflang(l), SITE + jurl(l)) for l in languages.SUPPORTED if journal_list(l)]
         return (pairs, SITE + jurl("en"))
     langs = [l for l in languages.SUPPORTED if l in POSTS.get(slug, {})]
     return ([(languages.hreflang(l), SITE + post_url(l, slug)) for l in langs], SITE + post_url("en", slug))

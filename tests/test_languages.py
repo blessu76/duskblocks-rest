@@ -57,6 +57,38 @@ class SharedLanguages(unittest.TestCase):
         self.assertIn("languages.SUPPORTED", src)
 
 
+class JournalListHreflang(unittest.TestCase):
+    """저널 목록 hreflang 은 글 있는 언어판만 — noindex 빈 목록은 대상이 아니다(scopes/build.py journal_alts(None))."""
+    def _list_path(self, lang):
+        base = "" if lang == languages.DEFAULT else lang + "/"
+        return REPO / (base + "journal/index.html")
+
+    def _hreflangs(self, path):
+        return re.findall(r'<link rel="alternate" hreflang="([^"]+)"', path.read_text(encoding="utf-8"))
+
+    def test_lists_with_posts_are_hreflang_targets(self):
+        for l in ("en", "ko"):
+            self.assertIn(l, self._hreflangs(self._list_path(l)), l)
+
+    def test_noindex_list_is_not_a_hreflang_target(self):
+        for l in SUP:
+            if l in ("en", "ko"):
+                continue
+            page = self._list_path(l)
+            html = page.read_text(encoding="utf-8")
+            self.assertIn('content="noindex,follow"', html, l)
+            self.assertNotIn(l, self._hreflangs(page), f"{l}: noindex 빈 목록이 hreflang 으로 이어진다")
+
+    def test_en_list_points_only_at_lists_with_posts(self):
+        self.assertEqual(self._hreflangs(self._list_path("en")), ["en", "ko", "x-default"])
+
+    def test_hreflang_targets_are_not_noindex(self):
+        for l in SUP:
+            page = self._list_path(l)
+            if 'content="noindex,follow"' in page.read_text(encoding="utf-8"):
+                self.assertNotIn(l, self._hreflangs(page), l)
+
+
 class AcceptLanguage(unittest.TestCase):
     def test_resolution_rules(self):
         r = languages.resolve

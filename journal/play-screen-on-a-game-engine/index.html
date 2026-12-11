@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moving the Play Screen onto a Game Engine Without Touching the Rules — Dusk Blocks</title>
+<meta name="description" content="Partway through making Dusk Blocks, we moved the board, the tray and the effects onto the Flame game engine. The rules did not change at all. Here is how we split the work and how the engine rests when nothing moves.">
+<meta name="theme-color" content="#171a36">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://duskblocks.ipe.rest/journal/play-screen-on-a-game-engine/">
+<link rel="alternate" hreflang="en" href="https://duskblocks.ipe.rest/journal/play-screen-on-a-game-engine/">
+<link rel="alternate" hreflang="ko" href="https://duskblocks.ipe.rest/ko/journal/play-screen-on-a-game-engine/">
+<link rel="alternate" hreflang="x-default" href="https://duskblocks.ipe.rest/journal/play-screen-on-a-game-engine/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dusk Blocks">
+<meta property="og:title" content="Moving the Play Screen onto a Game Engine Without Touching the Rules — Dusk Blocks">
+<meta property="og:description" content="Partway through making Dusk Blocks, we moved the board, the tray and the effects onto the Flame game engine. The rules did not change at all. Here is how we split the work and how the engine rests when nothing moves.">
+<meta property="og:url" content="https://duskblocks.ipe.rest/journal/play-screen-on-a-game-engine/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://duskblocks.ipe.rest/assets/og.png?v=20261114a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Moving the Play Screen onto a Game Engine Without Touching the Rules — Dusk Blocks">
+<meta name="twitter:description" content="Partway through making Dusk Blocks, we moved the board, the tray and the effects onto the Flame game engine. The rules did not change at all. Here is how we split the work and how the engine rests when nothing moves.">
+<meta name="twitter:image" content="https://duskblocks.ipe.rest/assets/og.png?v=20261114a">
+<link rel="icon" type="image/png" href="/assets/icon-180.png?v=20261114a">
+<link rel="apple-touch-icon" href="/assets/icon-180.png?v=20261114a">
+<link rel="stylesheet" href="/style.css?v=20261114a">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Moving the Play Screen onto a Game Engine Without Touching the Rules", "description": "Partway through making Dusk Blocks, we moved the board, the tray and the effects onto the Flame game engine. The rules did not change at all. Here is how we split the work and how the engine rests when nothing moves.", "datePublished": "2026-12-11T16:53:00+09:00", "inLanguage": "en", "mainEntityOfPage": "https://duskblocks.ipe.rest/journal/play-screen-on-a-game-engine/", "author": {"@type": "Organization", "name": "ipe()", "url": "https://ipe.rest/"}, "publisher": {"@type": "Organization", "name": "ipe()", "url": "https://ipe.rest/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap barin"><a class="brand" href="/"><img src="/assets/icon-180.png?v=20261114a" width="32" height="32" alt=""><span>Dusk Blocks</span></a><nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/journal/" aria-current="page">Journal</a><div class="ipe-lang"><label class="ipe-lang__label" for="ipe-lang-select">Language</label><select class="ipe-lang__select" id="ipe-lang-select" aria-label="Language" onchange="var o=this.options[this.selectedIndex];try{localStorage.setItem(&#x27;ipe_lang&#x27;,o.lang)}catch(e){}if(o.value)location.href=o.value"><option value="/journal/play-screen-on-a-game-engine/" lang="en" selected>English</option><option value="/ko/journal/play-screen-on-a-game-engine/" lang="ko">한국어</option><option value="/ja/journal/" lang="ja">日本語</option><option value="/zh-Hant/journal/" lang="zh-Hant">繁體中文</option><option value="/es/journal/" lang="es">Español</option><option value="/pt-BR/journal/" lang="pt-BR">Português (Brasil)</option><option value="/fr/journal/" lang="fr">Français</option><option value="/de/journal/" lang="de">Deutsch</option><option value="/id/journal/" lang="id">Bahasa Indonesia</option><option value="/th/journal/" lang="th">ไทย</option><option value="/vi/journal/" lang="vi">Tiếng Việt</option><option value="/tr/journal/" lang="tr">Türkçe</option></select><noscript><nav class="ipe-lang__links" aria-label="Language"><a href="/journal/play-screen-on-a-game-engine/" hreflang="en" aria-current="page">English</a><a href="/ko/journal/play-screen-on-a-game-engine/" hreflang="ko">한국어</a><a href="/ja/journal/" hreflang="ja">日本語</a><a href="/zh-Hant/journal/" hreflang="zh-Hant">繁體中文</a><a href="/es/journal/" hreflang="es">Español</a><a href="/pt-BR/journal/" hreflang="pt-BR">Português (Brasil)</a><a href="/fr/journal/" hreflang="fr">Français</a><a href="/de/journal/" hreflang="de">Deutsch</a><a href="/id/journal/" hreflang="id">Bahasa Indonesia</a><a href="/th/journal/" hreflang="th">ไทย</a><a href="/vi/journal/" hreflang="vi">Tiếng Việt</a><a href="/tr/journal/" hreflang="tr">Türkçe</a></nav></noscript></div></nav></div></header>
+<main id="main"><div class="wrap jmain"><p class="rel-meta"><a href="/journal/">← All posts</a></p><article class="jpost"><p class="rel-meta"><time datetime="2026-12-11">2026-12-11</time></p><h1>Moving the Play Screen onto a Game Engine Without Touching the Rules</h1><p><a href="/ko/journal/play-screen-on-a-game-engine/">한국어로 읽기 →</a></p>
+<p>Dusk Blocks started as an ordinary app screen. The board, the tray and the line-clear effects were all regular interface parts. That worked, but it made the effects and the feel of dragging harder to improve. So we decided the play screen should run on a real game engine, and we moved it onto Flame.</p>
+<h2>What moved and what stayed</h2>
+<p>We drew a clear line. The board, the tray, the piece under your finger, the clear effects and the drag input all moved into one Flame game that covers the screen. Menus, the score bar, the message line, the result cards and Settings stayed as normal app screens, because they already worked well.</p>
+<p>The rules did not move at all. Placing, clearing, scoring and the random tray live in their own code with their own tests. We did not edit those files or their tests during the move, and every test still passed.</p>
+<h2>Small steps</h2>
+<p>We split the move into small steps, one commit each: preparation, the board and effects, the tray and dragging, then resting and cleanup. After each one, the full test gate had to pass before the next step began.</p>
+<h2>Letting touches through</h2>
+<p>A game that covers the whole screen can swallow every touch. So only touches that start on a piece in the tray go to the game. Touches near the very edge of the screen are left alone, so the system back swipe on iPhone still works, and the buttons on top still work.</p>
+<h2>Resting when nothing moves</h2>
+<p>A game engine normally redraws the screen many times a second, even when nothing changes. So the engine pauses itself after two quiet frames and wakes up as soon as something changes. It also stops while the app is in the background or another screen covers it. If Reduce Motion is on, the effects are skipped.</p>
+<p>The app grew by between 0.68% and 1.27%, depending on the processor type. Later we moved this resting logic into a shared kit, and the test count went from 551 to 559 with no change in behaviour.</p></article></div></main>
+<footer class="foot"><div class="wrap"><p class="slots"><a href="/journal/">Journal</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ipe.haven@gmail.com">Contact</a></p><p class="small">© 2026 Dusk Blocks · A game by <a href="https://ipe.rest/">ipe()</a></p></div></footer>
+</body>
+</html>

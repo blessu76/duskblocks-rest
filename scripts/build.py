@@ -91,6 +91,33 @@ def footer(c):
             f'</div></footer>')
 
 
+# GA4 — 측정 ID 는 이 한 곳에만 쓴다(시험 tests/test_gtag_coverage.py 가 빌드 HTML 전부에서 1회 확인).
+# 로더는 운영 호스트(GA_HOST)에서만 붙인다 — 허용 목록. file://·LAN IP·0.0.0.0·localhost 는 모두 제외.
+# GA_HOST 는 CNAME 과 같아야 한다(시험이 확인). 로더는 동적 삽입 + dataLayer 큐(gtag 호출은 로드 전에도 안전).
+GA_ID = "G-XG4BH800J0"
+GA_HOST = "duskblocks.ipe.rest"
+# 봇 UA 패턴 — assets/ipe-lang.js 의 BOT 과 글자 그대로 같아야 한다(시험 tests/test_gtag_coverage.py 가 확인).
+GA_BOT = "bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse|pagespeed|preview"
+GA_LOAD = ("var id='" + GA_ID + "';window.dataLayer=window.dataLayer||[];"
+           "window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id);"
+           "var s=document.createElement('script');s.async=true;"
+           "s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);")
+GA_SNIPPET = "<script>(function(){if(location.hostname!=='" + GA_HOST + "')return;" + GA_LOAD + "})();</script>"
+# 루트(언어 리다이렉트 페이지): ipe-lang.js(src·defer) 뒤에 둔다. 이 스니펫은 인라인이라 defer 가 듣지 않으므로
+# 본문을 DOMContentLoaded 리스너 안에 넣는다 — defer 스크립트가 모두 끝난 뒤에 실행되어 IpeLang·#ipe-lang-select 가 있다.
+# ipe-lang.js 의 run() 이 location.replace 로 보낼 페이지면 GA 를 보내지 않는다 — run() 과 같은 조건(data-redirect·봇 UA·선택 목록·저장값/브라우저 언어 → 현재 언어와 다르고 대상 옵션이 있음).
+# IpeLang 이 없으면(ipe-lang.js 로드 실패) 리다이렉트 판단을 건너뛰고 GA 를 1회 보낸다(fail-open).
+GA_REDIRECT_SKIP = ("var L=window.IpeLang,sel=document.getElementById('ipe-lang-select');"
+                    "if(L&&document.querySelector('script[data-redirect]')&&sel&&!/" + GA_BOT + "/i.test(navigator.userAgent||'')){"
+                    "var nav=navigator,want=L.stored()||L.pick(nav.languages&&nav.languages.length?nav.languages:[nav.language]),"
+                    "cur=sel.options[sel.selectedIndex],i;"
+                    "if(!(cur&&cur.lang===want))for(i=0;i<sel.options.length;i++)"
+                    "if(sel.options[i].lang===want&&sel.options[i].value)return;}")
+GA_SNIPPET_ROOT = ("<script>(function(){if(location.hostname!=='" + GA_HOST + "')return;"
+                   "document.addEventListener('DOMContentLoaded',function(){" + GA_REDIRECT_SKIP
+                   + GA_LOAD + "});})();</script>")
+
+
 def head_common(c, title, desc, canon, alts=None, og_type="website", root_script=False, noindex=False):
     k = c["lang"]
     if alts is None:
@@ -122,7 +149,7 @@ def head_common(c, title, desc, canon, alts=None, og_type="website", root_script
 <link rel="icon" type="image/png" href="/assets/icon-180.png?v={V}">
 <link rel="apple-touch-icon" href="/assets/icon-180.png?v={V}">
 <link rel="stylesheet" href="/style.css?v={V}">
-{langswitch.script(LS, redirect=True) if root_script else ""}'''
+{(langswitch.script(LS, redirect=True) + chr(10) + GA_SNIPPET_ROOT) if root_script else GA_SNIPPET}'''
 
 
 def img(folder, name, w, h, alt, loading, cls=""):
@@ -333,4 +360,28 @@ open(os.path.join(ROOT, "sitemap.xml"), "w").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{SITE}{url(l)}</loc></url>\n" for l in languages.SUPPORTED)
     + "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in JOURNAL_URLS + LEGAL_URLS) + "</urlset>\n")
+
+
+# ---- GEO: llms.txt — 사이트 요약 · 언어판 홈 · 저널 글 · 약관·개인정보. 스토어 출시 전이라 출시일·가격·스토어 링크·평점은 넣지 않는다.
+def write_llms():
+    lines = [
+        "# Dusk Blocks (블록핏)", "",
+        "> Dusk Blocks (블록핏) is a calm block puzzle game for iPhone, made by ipe(). "
+        "It is not released yet; the site describes the game and the journal of making it.", "",
+        f"Official site: {SITE}/ · Available in 12 languages; every page links its translations with hreflang.", "",
+        "## Home pages", "",
+    ]
+    for k in languages.SUPPORTED:
+        lines.append(f"- [{L[k]['title']}]({SITE}{url(k)}): {L[k]['desc']}")
+    lines += ["", "## Journal", "", f"- [Journal index (English)]({SITE}/journal/): design decisions, problems and playtests."]
+    for lang in languages.SUPPORTED:
+        for s_, m, _ in journal_list(lang):
+            lines.append(f"- [{m['title']}]({SITE}{post_url(lang, s_)}) ({lang}, {m['date']}): {m['description']}")
+    lines += ["", "## Policies", ""]
+    for kind in LEGAL:
+        lines.append(f"- [{kind.capitalize()} (English)]({SITE}{lurl(languages.DEFAULT, kind)})")
+    open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+
+
+write_llms()
 print("ok")

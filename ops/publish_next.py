@@ -114,7 +114,7 @@ def main():
     a = ap.parse_args()
     folder, skipped = next_folder(a.queue)
     for name in skipped:
-        print(f"STOCK_ALERT: {name} en/ko 원고 없음 — 건너뜀", file=sys.stderr)
+        print(f"STOCK_ALERT: {os.path.basename(name)} en/ko 원고 없음 — 건너뜀", file=sys.stderr)
     if not folder:
         print("STOCK_ALERT: duskblocks 저널 큐가 비었다", file=sys.stderr)
         return 3

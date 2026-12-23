@@ -5,7 +5,8 @@ content/journal/<slug>/ 로 복사하며 date·time 을 지금으로 찍고, bui
 push 는 기본 꺼짐(DUSK_PUSH=1 일 때만), commit 뒤 별도 단계로 한다. push 가 실패해도
 (네트워크 등) 발행은 성공으로 보고 큐 폴더를 .published/ 로 옮긴다 — 커밋은 클론에 남아, 다음 성공 push 때
 (지난번 push 실패분 포함) 같이 올라간다.
-종료 코드: 0 발행(push 실패 포함) · 3 큐 비었음(STOCK_ALERT) · 그 밖 실패.
+큐 맨 앞 폴더에 en/ko 원고가 없으면(빈 폴더) 지우지 않고 건너뛰어 다음 폴더를 발행한다.
+종료 코드: 0 발행(push 실패 포함) · 3 발행할 원고가 하나도 없음(STOCK_ALERT) · 그 밖 실패.
 """
 import argparse
 import os
@@ -20,10 +21,28 @@ import journal_md  # noqa: E402
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 
-def next_folder(queue):
+def queue_folders(queue):
+    """큐 안의 글 폴더(NN-slug)를 번호 순으로 — 내용은 보지 않는다."""
     names = sorted(n for n in os.listdir(queue)
                    if re.match(r"\d+-", n) and os.path.isdir(os.path.join(queue, n)))
-    return names[0] if names else None
+    return [os.path.join(queue, n) for n in names]
+
+
+def has_original(folder):
+    """en.md 또는 ko.md 원고가 있는가 — 없으면 발행할 수 없는 빈 폴더다."""
+    return any(os.path.isfile(os.path.join(folder, lang + ".md")) for lang in ("en", "ko"))
+
+
+def next_folder(queue):
+    """발행할 첫 폴더. en/ko 원고가 없는 폴더는 건너뛴다(지우지 않는다).
+    돌려주는 값: (발행할 폴더 또는 None, 건너뛴 폴더 이름들). 큐가 통째로 비면 (None, [])."""
+    folders = queue_folders(queue)
+    skipped = []
+    for folder in folders:
+        if has_original(folder):
+            return folder, skipped
+        skipped.append(os.path.basename(folder))
+    return None, skipped
 
 
 def stamp(text, date, hhmm):
@@ -93,13 +112,16 @@ def main():
     ap.add_argument("--time", required=True)
     ap.add_argument("--queue", required=True)
     a = ap.parse_args()
-    name = next_folder(a.queue)
-    if not name:
+    folder, skipped = next_folder(a.queue)
+    for name in skipped:
+        print(f"STOCK_ALERT: {name} en/ko 원고 없음 — 건너뜀", file=sys.stderr)
+    if not folder:
         print("STOCK_ALERT: duskblocks 저널 큐가 비었다", file=sys.stderr)
         return 3
     if sh("git", "rev-parse", "--abbrev-ref", "HEAD") != "main" or sh("git", "status", "--porcelain"):
         print("main 브랜치가 아니거나 작업 트리가 깨끗하지 않아 발행하지 않는다", file=sys.stderr)
         return 4
+    name = os.path.basename(folder)
     slug = name.split("-", 1)[1]
     dst = os.path.join(REPO, "content", "journal", slug)
     os.makedirs(dst, exist_ok=True)

@@ -222,8 +222,13 @@ for rel, lang, kind in JPAGES + LPAGES:
         fail(f"{rel}: html lang={p.lang!r}, 기대값 {lang!r}")
     if "x-default" not in p.hreflangs:
         fail(f"{rel}: hreflang x-default 가 없다")
-    if kind in ("list", "privacy", "terms") and p.hreflangs != {languages.hreflang(l) for l in languages.SUPPORTED} | {"x-default"}:
+    if kind in ("privacy", "terms") and p.hreflangs != {languages.hreflang(l) for l in languages.SUPPORTED} | {"x-default"}:
         fail(f"{rel}: 12개 언어 hreflang 이어야 한다 — {sorted(p.hreflangs)}")
+    if kind == "list":
+        # 목록 hreflang 은 자기 언어 글이 있는 목록만(noindex 빈 목록은 넣지 않는다) — build.py journal_alts(None)
+        have = {languages.hreflang(l) for l in languages.SUPPORTED if any(l in v and journal_md.is_reviewed(v[l][0], l) for v in SRC.values())}
+        if p.hreflangs != have | {"x-default"}:
+            fail(f"{rel}: 목록 hreflang 은 글 있는 언어만 — {sorted(p.hreflangs)} ≠ {sorted(have)}")
     if kind not in ("list", "privacy", "terms"):
         have = {languages.hreflang(l) for l in languages.SUPPORTED if l in SRC.get(kind, {}) and journal_md.is_reviewed(SRC[kind][l][0], l)}
         if p.hreflangs != have | {"x-default"}:

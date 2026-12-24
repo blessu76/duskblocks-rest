@@ -8,7 +8,7 @@ echo "== 2/3 build is up to date"
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 rsync -a --exclude='.git' ./ "$tmp/"
 python3 "$tmp/scripts/build.py" >/dev/null 2>&1
-for f in $(git ls-files '*.html' sitemap.xml | grep -v '^404.html$'); do
+for f in $(git ls-files '*.html' sitemap.xml llms.txt | grep -v '^404.html$'); do
   cmp -s "$f" "$tmp/$f" || { echo "$f is stale — run: python3 scripts/build.py"; exit 1; }
 done
 echo "== 3/3 static site checks"; python3 scripts/check_site.py

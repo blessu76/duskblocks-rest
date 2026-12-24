@@ -22,6 +22,7 @@ Official site: https://duskblocks.ipe.rest/ · Available in 12 languages; every 
 ## Journal
 
 - [Journal index (English)](https://duskblocks.ipe.rest/journal/): design decisions, problems and playtests.
+- [Seven days to go back to a Daily board](https://duskblocks.ipe.rest/journal/past-boards-keep-seven-days/) (en, 2026-12-24): A date can show a hollow ring or a solid dot. Which one appears depends on when you finished the board.
 - [Moving the Play Screen onto a Game Engine Without Touching the Rules](https://duskblocks.ipe.rest/journal/play-screen-on-a-game-engine/) (en, 2026-12-11): Partway through making Dusk Blocks, we moved the board, the tray and the effects onto the Flame game engine. The rules did not change at all. Here is how we split the work and how the engine rests when nothing moves.
 - [Calendar Dots and Score Lines: What My Stats Shows in Dusk Blocks](https://duskblocks.ipe.rest/journal/calendar-dots-and-score-lines/) (en, 2026-12-10): My stats in Dusk Blocks has two tabs. Stats shows your totals and how your recent scores are moving. Calendar marks every day you finished the daily board. Here is what each part shows and where the numbers live.
 - [Progress That Never Goes Backwards: How Dusk Blocks Syncs Between Devices](https://duskblocks.ipe.rest/journal/progress-never-goes-backwards/) (en, 2026-12-09): Dusk Blocks keeps your progress in step across your Apple devices through iCloud. The rule behind it is simple: when two devices disagree, nothing you earned is lost. Here is how that works.
@@ -41,6 +42,7 @@ Official site: https://duskblocks.ipe.rest/ · Available in 12 languages; every 
 - [Why the Daily Puzzle Changes at 9 a.m. in Korea](https://duskblocks.ipe.rest/journal/daily-puzzle-changes-at-nine/) (en, 2026-11-16): Dusk Blocks' daily puzzle follows the UTC date, so in Korea a new puzzle starts at 9 a.m. instead of midnight. Why we chose that, and the one thing that is the same for everyone.
 - [Two Bots, One Thousand Games](https://duskblocks.ipe.rest/journal/two-bots-one-thousand-games/) (en, 2026-11-15): Before any human played Dusk Blocks, two bots played 1,000 games each to test whether the piece generator is fair. What we measured, and what the numbers can't tell us.
 - [Why Dusk Blocks Never Deals a Tray You Can't Place](https://duskblocks.ipe.rest/journal/never-deal-an-unplaceable-tray/) (en, 2026-11-13): A block puzzle can end with no mistake from the player if the three pieces simply don't fit. Here is how Dusk Blocks checks every tray before you see it.
+- [놓친 화요일의 판, 일주일 안에 다시 열기](https://duskblocks.ipe.rest/ko/journal/past-boards-keep-seven-days/) (ko, 2026-12-24): 달력의 날짜 아래에 빈 고리가 생길 때도 있고 점이 찍힐 때도 있습니다. 그날의 판을 언제 끝냈는지에 따라 달라집니다.
 - [규칙은 건드리지 않고 게임 화면을 게임 엔진으로 옮기기](https://duskblocks.ipe.rest/ko/journal/play-screen-on-a-game-engine/) (ko, 2026-12-11): 블록핏을 만드는 도중에 판, 트레이, 효과를 Flame 게임 엔진으로 옮겼습니다. 규칙은 하나도 바뀌지 않았습니다. 일을 어떻게 나눴는지, 아무것도 움직이지 않을 때 엔진이 어떻게 쉬는지 적었습니다.
 - [달력의 점과 점수의 선: 블록핏 「내 기록」이 보여 주는 것](https://duskblocks.ipe.rest/ko/journal/calendar-dots-and-score-lines/) (ko, 2026-12-10): 블록핏 「내 기록」에는 탭이 두 개 있습니다. 기록 탭은 합계와 최근 점수의 흐름을, 달력 탭은 오늘의 판을 끝낸 날을 보여 줍니다. 각 부분이 무엇을 보여 주고 숫자가 어디에 남는지 적었습니다.
 - [뒤로 가지 않는 기록: 블록핏이 기기 사이를 맞추는 방법](https://duskblocks.ipe.rest/ko/journal/progress-never-goes-backwards/) (ko, 2026-12-09): 블록핏은 iCloud 로 Apple 기기 사이의 기록을 맞춥니다. 바탕의 규칙은 간단합니다. 두 기기가 다르게 말하면, 얻은 것은 하나도 잃지 않습니다. 어떻게 하는지 적었습니다.
@@ -60,6 +62,16 @@ Official site: https://duskblocks.ipe.rest/ · Available in 12 languages; every 
 - [오늘의 판은 왜 한국에서 오전 9시에 바뀔까요](https://duskblocks.ipe.rest/ko/journal/daily-puzzle-changes-at-nine/) (ko, 2026-11-16): 블록핏의 오늘의 판은 UTC 날짜를 따라서, 한국에서는 자정이 아니라 오전 9시에 새 판이 시작됩니다. 왜 그렇게 정했는지, 그래도 모두에게 같은 한 가지가 무엇인지 적었습니다.
 - [봇 둘이 1,000판씩 해 봤습니다](https://duskblocks.ipe.rest/ko/journal/two-bots-one-thousand-games/) (ko, 2026-11-15): 사람이 블록핏을 하기 전에, 조각 생성기가 공정한지 보려고 봇 둘이 1,000판씩 돌려 봤습니다. 잰 숫자와, 숫자로는 알 수 없는 것을 적었습니다.
 - [블록핏은 놓을 곳 없는 조각을 주지 않습니다](https://duskblocks.ipe.rest/ko/journal/never-deal-an-unplaceable-tray/) (ko, 2026-11-13): 블록 퍼즐은 세 조각이 모두 안 들어가면 플레이어 잘못 없이 끝날 수 있습니다. 블록핏이 조각을 보여 주기 전에 어떻게 검사하는지 적었습니다.
+- [遊びそびれた火曜日の盤面を、7日以内にもう一度](https://duskblocks.ipe.rest/ja/journal/past-boards-keep-seven-days/) (ja, 2026-12-24): 同じ日付でも、カレンダーに白抜きの丸がつく場合と、塗りつぶした点がつく場合があります。違いはその日の盤面をいつ最後まで遊んだかです。
+- [錯過了星期二的棋盤，七天內還能再開](https://duskblocks.ipe.rest/zh-Hant/journal/past-boards-keep-seven-days/) (zh-Hant, 2026-12-24): 同一個日期下方，有時是空心圓，有時是實心點。顯示哪一個，取決於你何時完成那天的棋盤。
+- [Siete días para volver al tablero del martes](https://duskblocks.ipe.rest/es/journal/past-boards-keep-seven-days/) (es, 2026-12-24): Bajo una misma fecha puede aparecer un círculo hueco o un punto. La diferencia está en cuándo terminaste el tablero.
+- [Sete dias para voltar ao tabuleiro de terça](https://duskblocks.ipe.rest/pt-BR/journal/past-boards-keep-seven-days/) (pt-BR, 2026-12-24): Um círculo vazio ou um ponto cheio pode aparecer na mesma data. A diferença está em quando você terminou o tabuleiro.
+- [Sept jours pour retrouver le plateau du mardi](https://duskblocks.ipe.rest/fr/journal/past-boards-keep-seven-days/) (fr, 2026-12-24): Sous une même date, le calendrier peut afficher un cercle vide ou un point plein. Tout dépend du moment où vous avez terminé le plateau.
+- [Sieben Tage für das Brett vom Dienstag](https://duskblocks.ipe.rest/de/journal/past-boards-keep-seven-days/) (de, 2026-12-24): Unter demselben Datum kann ein Ring oder ein ausgefüllter Punkt stehen. Entscheidend ist, wann du die Partie beendet hast.
+- [Tujuh hari untuk kembali ke papan hari Selasa](https://duskblocks.ipe.rest/id/journal/past-boards-keep-seven-days/) (id, 2026-12-24): Tanggal yang sama bisa ditandai lingkaran kosong atau titik penuh. Tandanya bergantung pada kapan kamu menuntaskan permainan hari itu.
+- [เจ็ดวันสำหรับกลับไปเล่นกระดานวันอังคาร](https://duskblocks.ipe.rest/th/journal/past-boards-keep-seven-days/) (th, 2026-12-24): ใต้วันที่เดียวกันอาจมีวงกลมโปร่งหรือจุดทึบ ขึ้นอยู่กับว่าคุณเล่นกระดานของวันนั้นจบเมื่อไร
+- [Bảy ngày để trở lại bàn chơi thứ Ba](https://duskblocks.ipe.rest/vi/journal/past-boards-keep-seven-days/) (vi, 2026-12-24): Cùng một ngày có thể được đánh dấu bằng vòng tròn rỗng hoặc chấm tròn đặc. Dấu nào hiện ra tùy vào lúc bạn chơi xong bàn của ngày đó.
+- [Salı gününün tahtasına dönmek için yedi gün](https://duskblocks.ipe.rest/tr/journal/past-boards-keep-seven-days/) (tr, 2026-12-24): Aynı tarihin altında boş bir halka ya da dolu bir nokta görebilirsin. Hangisinin görüneceğini o günün oyununu ne zaman bitirdiğin belirler.
 
 ## Policies
 

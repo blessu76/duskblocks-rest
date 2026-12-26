@@ -81,5 +81,32 @@ class Geo(unittest.TestCase):
                 self.assertTrue(arts[0]["datePublished"])
 
 
+class GeoWiring(unittest.TestCase):
+    """geo.json + robots.txt — 킷 v0.10.0 geo 모듈과 정합(GEO 점검 geocheck 가 통과하는 토대)."""
+
+    def setUp(self):
+        import sys
+        sys.path.insert(0, str(REPO / "vendor"))
+        from ipe_web_kit import geo, languages
+        self.geo, self.languages = geo, languages
+        self.cfg = json.loads((REPO / "geo.json").read_text(encoding="utf-8"))
+
+    def test_geo_json_matches_site_and_languages(self):
+        self.assertEqual(self.cfg["host"], (REPO / "CNAME").read_text(encoding="utf-8").strip())
+        self.assertEqual(self.cfg["langs"], list(self.languages.SUPPORTED))
+
+    def test_repo_robots_matches_kit_render(self):
+        want = self.geo.render_robots(self.cfg)
+        self.assertEqual((REPO / "robots.txt").read_text(encoding="utf-8"), want)
+        self.assertEqual(self.geo.check_robots(self.cfg, (REPO / "robots.txt").read_text(encoding="utf-8")), [])
+
+    def test_robots_allows_all_ai_bots_and_lists_sitemap(self):
+        text = (REPO / "robots.txt").read_text(encoding="utf-8")
+        for bot in ("GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "CCBot"):
+            self.assertIn(f"User-agent: {bot}", text)
+        self.assertIn(f"Sitemap: {SITE}/sitemap.xml", text)
+        self.assertNotIn("Disallow: /", text)
+
+
 if __name__ == "__main__":
     unittest.main()

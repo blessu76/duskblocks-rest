@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "vendor"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ipe_web_kit import languages, langswitch, seo  # noqa: E402
+from ipe_web_kit import geo, languages, langswitch, seo  # noqa: E402
 import journal_md  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -360,6 +360,10 @@ open(os.path.join(ROOT, "sitemap.xml"), "w").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{SITE}{url(l)}</loc></url>\n" for l in languages.SUPPORTED)
     + "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in JOURNAL_URLS + LEGAL_URLS) + "</urlset>\n")
+
+# robots.txt — geo.json 한 곳에서 생성(킷 geo.render_robots). AI 크롤러 50종 표 + Sitemap 줄. geocheck 가 이 파일과 설정을 대조한다.
+GEO = geo.load(os.path.join(ROOT, "geo.json"))
+open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(geo.render_robots(GEO))
 
 
 # ---- GEO: llms.txt — 사이트 요약 · 언어판 홈 · 저널 글 · 약관·개인정보. 스토어 출시 전이라 출시일·가격·스토어 링크·평점은 넣지 않는다.
